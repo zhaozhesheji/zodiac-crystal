@@ -1,83 +1,56 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
-<title>管理后台 — 星盘水晶盆栽</title>
-<style>
-:root{--bg:#0b0a10;--bg2:#12121a;--card:#16162a;--gold:#c9a050;--gold2:#b89040;--gl:#e8d090;--purple:#7c3aed;--text:#e2e2f0;--text2:#9898b8;--border:#1e1e38;--red:#e05060;--green:#40b080}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:80px}
-.header{position:sticky;top:0;z-index:10;background:rgba(11,10,16,.95);backdrop-filter:blur(10px);padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.header h1{font-size:18px;font-weight:800;color:var(--gold)}
-.header a{color:var(--purple);text-decoration:none;font-size:13px}
-.tabs{display:flex;gap:4px;padding:12px 16px;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;padding:8px 18px;border-radius:20px;font-size:13px;font-weight:600;background:var(--bg2);color:var(--text2);border:none;cursor:pointer;white-space:nowrap}
-.tab.active{background:var(--gold);color:#1a1808}
-.section{padding:0 16px 20px;display:none}
-.section.active{display:block}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
-.card h3{font-size:14px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:6px}
-.card h3 .ico{font-size:18px}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:12px;color:var(--text2);margin-bottom:4px;font-weight:600}
-.field input,.field textarea,.field select{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--text);font-family:inherit;outline:none;resize:vertical}
-.field textarea{min-height:60px}
-.field input:focus,.field textarea:focus{border-color:var(--gold)}
-.row{display:flex;gap:8px}
-.row .field{flex:1}
-.img-upload{width:100%;min-height:120px;background:var(--bg2);border:2px dashed var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;transition:all .3s}
-.img-upload:hover{border-color:var(--purple)}
-.img-upload img{max-width:100%;max-height:200px;object-fit:contain}
-.img-upload .placeholder{text-align:center;color:var(--text2);font-size:13px}
-.img-upload .placeholder .big{font-size:36px;display:block;margin-bottom:6px}
-.btn{display:inline-flex;align-items:center;gap:4px;padding:12px 20px;border-radius:10px;border:none;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
-.btn:active{transform:scale(.96)}
-.btn-p{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1808}
-.btn-s{background:var(--purple);color:#fff}
-.btn-o{background:transparent;border:1px solid var(--border);color:var(--text2)}
-.btn-r{background:var(--red);color:#fff}
-.btn-g{background:var(--green);color:#fff}
-.btn-xs{padding:6px 14px;font-size:12px;border-radius:8px}
-.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.item-list{display:flex;flex-direction:column;gap:8px}
-.item-row{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px}
-.item-row .item-img{width:50px;height:50px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--bg)}
-.item-row .item-info{flex:1;min-width:0}
-.item-row .item-info .item-name{font-size:14px;font-weight:600;color:var(--text)}
-.item-row .item-info .item-desc{font-size:11px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item-row .item-actions{display:flex;gap:4px;flex-shrink:0}
-.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--card);border:1px solid var(--gold);color:var(--gold);padding:10px 24px;border-radius:20px;font-size:13px;transition:transform .4s;z-index:999}
-.toast.on{transform:translateX(-50%) translateY(0)}
-.modal-overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.85);display:flex;align-items:flex-end;justify-content:center;display:none}
-.modal-overlay.on{display:flex}
-.modal{background:var(--card);border:1px solid var(--border);border-radius:20px 20px 0 0;width:100%;max-width:500px;max-height:85vh;overflow-y:auto;padding:20px;padding-bottom:40px}
-.modal h3{font-size:16px;color:var(--gold);margin-bottom:16px}
-</style>
-</head>
-<body>
 
-<div class="header">
-  <h1>⚙️ 管理后台</h1>
-  <a href="home.html">← 返回首页</a>
-</div>
-
-<div class="tabs" id="tabs">
-  <button class="tab active" data-tab="links">🔗 链接</button>
-  <button class="tab" data-tab="products">📦 产品</button>
-  <button class="tab" data-tab="crystals">💎 水晶库</button>
-  <button class="tab" data-tab="content">📝 内容</button>
-  <button class="tab" data-tab="export">📤 导出</button>
-</div>
-
-<div class="section active" id="sec-links"></div>
-<div class="section" id="sec-products"></div>
-<div class="section" id="sec-crystals"></div>
-<div class="section" id="sec-content"></div>
-<div class="section" id="sec-export"></div>
-
-<div class="toast" id="toast"></div>
-<div class="modal-overlay" id="modalOvl"><div class="modal" id="modal"></div></div>
-
-<input type="file" id="fileInput" accept="image/*" style="display:none" multiple>
+<script>
+var DB_KEY="zc_admin_db";
+function loadDB(){try{return JSON.parse(localStorage.getItem(DB_KEY)||"{}")}catch(e){return{}}}
+function saveDB(db){localStorage.setItem(DB_KEY,JSON.stringify(db))}
+var DB=loadDB();
+var DLINKS={cta_home_to_quiz:{text:"开始测评 →",url:"index.html"},cta_hero_primary:{text:"✨ 生成我的专属星盘",url:"index.html"},cta_hero_outline:{text:"了解更多 ↓",url:"#how"},cta_banner:{text:"✨ 开始免费测评",url:"index.html"},diy_link:{text:"🔮 DIY定制",url:"diy.html"},footer_text:{text:"© 2026 黑龙江兆喆设计"}};
+var DPRODS=[{id:"p1",name:"太阳之光·黄水晶簇",crystal:"黄水晶",price:"168",img:"images/Product_photography_of_a_natur_2026-06-18T11-18-05.png",desc:"天然巴西黄水晶簇"},{id:"p2",name:"月华之息",crystal:"月光石",price:"188",img:"images/Product_photography_of_natural_2026-06-18T11-18-04.png",desc:"印度蓝月光石"},{id:"p3",name:"红焰守护",crystal:"红玛瑙",price:"158",img:"images/Product_photography_of_polishe_2026-06-18T11-17-55.png",desc:"巴西红玛瑙"}];
+var DCRYS=[{id:"c1",name:"紫水晶",emoji:"💜",color:"#9b59b6",desc:"灵性觉醒"},{id:"c2",name:"粉水晶",emoji:"💗",color:"#f0a0b0",desc:"招桃花"},{id:"c3",name:"黄水晶",emoji:"💛",color:"#f5c842",desc:"财富能量"},{id:"c4",name:"白水晶",emoji:"🤍",color:"#e8e8f0",desc:"净化"},{id:"c5",name:"黑曜石",emoji:"🖤",color:"#2d2d35",desc:"辟邪"},{id:"c6",name:"月光石",emoji:"🌙",color:"#c8d8f0",desc:"安抚"}];
+var DCONT={home_hero_title:"星盘水晶盆栽",home_hero_subtitle:"专属你的宇宙能量",home_hero_desc:"以出生星盘为蓝本",home_about_text:"基于专业占星学",diy_title:"🔮 水晶盆栽DIY",diy_subtitle:"搭配专属你的能量盆栽"};
+function gdb(k,d){return DB[k]!==undefined?DB[k]:d}
+function sdb(k,v){DB[k]=v;saveDB(DB)}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove("on")},2000)}
+function showModal(t,h){document.getElementById("modal").innerHTML="<h3>"+t+"</h3>"+h;document.getElementById("modalOvl").classList.add("on")}
+function closeModal(){document.getElementById("modalOvl").classList.remove("on")}
+document.getElementById("modalOvl").addEventListener("click",function(e){if(e.target===this)closeModal()});
+var upCb=null;
+function pickImg(cb){upCb=cb;document.getElementById("fileInput").click()}
+document.getElementById("fileInput").addEventListener("change",function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){if(upCb)upCb(e.target.result,f.name)};r.readAsDataURL(f);this.value=""});
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function switchTab(n){document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("active",t.dataset.tab===n)});document.querySelectorAll(".section").forEach(function(s){s.classList.toggle("active",s.id==="sec-"+n)});if(n==="links")rLinks();if(n==="products")rProds();if(n==="crystals")rCrys();if(n==="content")rCont();if(n==="export")rExport();}
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){switchTab(this.dataset.tab)})});
+// === LINKS ===
+function rLinks(){var links=gdb("links",DLINKS);var labels={cta_home_to_quiz:"首页导航",cta_hero_primary:"首页主CTA",cta_hero_outline:"首页次CTA",cta_banner:"底部横幅",diy_link:"DIY入口",footer_text:"页脚版权"};var h="<div class=card><h3><span class=ico>🔗</span> 页面链接</h3>";Object.keys(labels).forEach(function(k){var l=links[k]||{};h+="<div class=field><label>"+labels[k]+"</label>";if(k==="footer_text")h+="<input id=lk_"+k+" value="+esc(l.text||"")+">";else h+="<input id=lk_"+k+"_text value="+esc(l.text||"")+" placeholder=文字 style=margin-bottom:4px><input id=lk_"+k+"_url value="+esc(l.url||"")+" placeholder=链接>";h+="</div>"});h+="<button class=\"btn btn-p btn-xs\" onclick=svLinks()>💾 保存</button></div>";h+="<div class=card><h3><span class=ico>➕</span> 自定义链接</h3><div class=item-list id=clist></div><button class=\"btn btn-s btn-xs\" onclick=addCLink()>+ 新增</button></div>";
+document.getElementById("sec-links").innerHTML=h;rCLinks();}
+function svLinks(){var links={};["cta_home_to_quiz","cta_hero_primary","cta_hero_outline","cta_banner","diy_link"].forEach(function(k){links[k]={text:document.getElementById("lk_"+k+"_text").value,url:document.getElementById("lk_"+k+"_url").value}});links.footer_text={text:document.getElementById("lk_footer_text").value};sdb("links",links);toast("已保存！刷新首页查看")}
+function rCLinks(){var cl=gdb("clinks",[]);var h="";cl.forEach(function(l,i){h+="<div class=item-row><div class=item-info><div class=item-name>"+esc(l.text)+"</div><div class=item-desc>"+esc(l.url)+"</div></div><div class=item-actions><button class=\"btn btn-o btn-xs\" onclick=edCLink("+i+")>✏️</button><button class=\"btn btn-r btn-xs\" onclick=delCLink("+i+")>🗑</button></div></div>"});document.getElementById("clist").innerHTML=h||"<p style=color:var(--text2);font-size:12px;text-align:center>暂无</p>"}
+function addCLink(){showModal("新增链接","<div class=field><label>文字</label><input id=cl_t></div><div class=field><label>链接</label><input id=cl_u></div><button class=\"btn btn-p\" onclick=svCLink()>确认</button>")}
+function svCLink(){var t=document.getElementById("cl_t").value.trim(),u=document.getElementById("cl_u").value.trim();if(!t||!u){toast("请填完整");return}var cl=gdb("clinks",[]);cl.push({text:t,url:u});sdb("clinks",cl);closeModal();rCLinks();toast("已添加")}
+function edCLink(i){var cl=gdb("clinks",[]),l=cl[i];showModal("编辑","<div class=field><label>文字</label><input id=cl_t value="+esc(l.text)+"></div><div class=field><label>链接</label><input id=cl_u value="+esc(l.url)+"></div><button class=\"btn btn-p\" onclick=upCLink("+i+")>保存</button>")}
+function upCLink(i){var cl=gdb("clinks",[]);cl[i]={text:document.getElementById("cl_t").value.trim(),url:document.getElementById("cl_u").value.trim()};sdb("clinks",cl);closeModal();rCLinks();toast("已更新")}
+function delCLink(i){if(!confirm("删除？"))return;var cl=gdb("clinks",[]);cl.splice(i,1);sdb("clinks",cl);rCLinks();toast("已删除")}
+// === PRODUCTS ===
+function rProds(){var ps=gdb("products",DPRODS);var h="<div class=card><h3><span class=ico>📦</span> 产品（"+ps.length+"个）</h3><div class=item-list>";ps.forEach(function(p,i){h+="<div class=item-row><img class=item-img src="+p.img+" onerror=this.style.display=\"none\"><div class=item-info><div class=item-name>"+p.name+"</div><div class=item-desc>"+p.crystal+" · ¥"+p.price+"</div></div><div class=item-actions><button class=\"btn btn-o btn-xs\" onclick=edProd("+i+")>✏️</button><button class=\"btn btn-r btn-xs\" onclick=delProd("+i+")>🗑</button></div></div>"});h+="</div><button class=\"btn btn-s btn-xs\" onclick=addProd()>+ 新增</button></div>";document.getElementById("sec-products").innerHTML=h}
+function edProd(i){var ps=gdb("products",DPRODS),p=ps[i];var h="<div class=field><label>名称</label><input id=ep_n value="+esc(p.name)+"></div>";h+="<div class=row><div class=field><label>水晶</label><input id=ep_c value="+esc(p.crystal||"")+"></div><div class=field><label>价格</label><input id=ep_p value="+p.price+"></div></div>";h+="<div class=field><label>描述</label><textarea id=ep_d>"+esc(p.desc||"")+"</textarea></div>";h+="<div class=field><label>图片</label><div class=img-upload onclick=pickImg(function(d){document.getElementById(\"ep_i\").src=d;document.getElementById(\"ep_id\").value=d})><img id=ep_i src="+p.img+"><div class=placeholder id=ep_ph><span class=big>📸</span>点击更换</div></div><input type=hidden id=ep_id value="+p.img+"></div>";h+="<button class=\"btn btn-p\" onclick=svProd("+i+")>💾 保存</button>";showModal("编辑产品",h);setTimeout(function(){var img=document.getElementById("ep_i");var ph=document.getElementById("ep_ph");if(img.src&&img.src!==location.href){img.style.display="";ph.style.display="none"}},200)}
+function svProd(i){var ps=gdb("products",DPRODS);ps[i].name=document.getElementById("ep_n").value.trim();ps[i].crystal=document.getElementById("ep_c").value.trim();ps[i].price=document.getElementById("ep_p").value.trim();ps[i].desc=document.getElementById("ep_d").value.trim();ps[i].img=document.getElementById("ep_id").value;sdb("products",ps);closeModal();rProds();toast("已更新")}
+function addProd(){var ps=gdb("products",DPRODS);ps.push({id:"p"+Date.now(),name:"新产品",crystal:"水晶名",price:"188",img:"",desc:"描述"});sdb("products",ps);rProds();edProd(ps.length-1)}
+function delProd(i){if(!confirm("删除？"))return;var ps=gdb("products",DPRODS);ps.splice(i,1);sdb("products",ps);rProds();toast("已删除")}
+// === CRYSTALS ===
+function rCrys(){var cs=gdb("crystals",DCRYS);var h="<div class=card><h3><span class=ico>💎</span> 水晶库（"+cs.length+"种）</h3><div class=item-list>";cs.forEach(function(c,i){h+="<div class=item-row><div style=width:44px;height:44px;border-radius:10px;background:"+c.color+"22;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0>"+c.emoji+"</div><div class=item-info><div class=item-name>"+c.name+"</div><div class=item-desc>"+c.desc+"</div></div><div class=item-actions><button class=\"btn btn-o btn-xs\" onclick=edCrys("+i+")>✏️</button><button class=\"btn btn-r btn-xs\" onclick=delCrys("+i+")>🗑</button></div></div>"});h+="</div><button class=\"btn btn-s btn-xs\" onclick=addCrys()>+ 新增</button></div>";document.getElementById("sec-crystals").innerHTML=h}
+function edCrys(i){var cs=gdb("crystals",DCRYS),c=cs[i];var h="<div class=field><label>名称</label><input id=ec_n value="+esc(c.name)+"></div><div class=row><div class=field><label>Emoji</label><input id=ec_e value="+c.emoji+"></div><div class=field><label>颜色</label><input id=ec_c type=color value="+c.color+" style=height:42px;padding:4px></div></div><div class=field><label>描述</label><input id=ec_d value="+esc(c.desc)+"></div><button class=\"btn btn-p\" onclick=svCrys("+i+")>💾 保存</button>";showModal("编辑水晶",h)}
+function svCrys(i){var cs=gdb("crystals",DCRYS);cs[i].name=document.getElementById("ec_n").value.trim();cs[i].emoji=document.getElementById("ec_e").value.trim();cs[i].color=document.getElementById("ec_c").value;cs[i].desc=document.getElementById("ec_d").value.trim();sdb("crystals",cs);closeModal();rCrys();toast("已更新")}
+function addCrys(){var cs=gdb("crystals",DCRYS);cs.push({id:"c"+Date.now(),name:"新水晶",emoji:"💎",color:"#c9a050",desc:"描述"});sdb("crystals",cs);rCrys();edCrys(cs.length-1)}
+function delCrys(i){if(!confirm("删除？"))return;var cs=gdb("crystals",DCRYS);cs.splice(i,1);sdb("crystals",cs);rCrys();toast("已删除")}
+// === CONTENT + EXPORT ===
+function rCont(){var c=gdb("content",DCONT);var fs=[{k:"home_hero_title",l:"首页主标题"},{k:"home_hero_subtitle",l:"首页副标题"},{k:"home_hero_desc",l:"首页描述"},{k:"home_about_text",l:"首页标签"},{k:"diy_title",l:"DIY标题"},{k:"diy_subtitle",l:"DIY副标题"}];var h="<div class=card><h3><span class=ico>📝</span> 页面内容</h3>";fs.forEach(function(f){h+="<div class=field><label>"+f.l+"</label><input id=ct_"+f.k+" value="+esc(c[f.k]||"")+"></div>"});h+="<button class=\"btn btn-p btn-xs\" onclick=svCont()>💾 保存</button></div>";document.getElementById("sec-content").innerHTML=h}
+function svCont(){var c={};["home_hero_title","home_hero_subtitle","home_hero_desc","home_about_text","diy_title","diy_subtitle"].forEach(function(k){c[k]=document.getElementById("ct_"+k).value.trim()});sdb("content",c);toast("已保存")}
+function rExport(){var h="<div class=card><h3><span class=ico>📤</span> 导出</h3><p style=font-size:13px;color:var(--text2);margin-bottom:16px>下载JSON备份或导入数据。</p><div class=btn-row><button class=\"btn btn-p btn-xs\" onclick=expData()>📥 下载</button><button class=\"btn btn-o btn-xs\" onclick=impPrompt()>📤 导入</button><button class=\"btn btn-r btn-xs\" onclick=resetAll()>🔄 恢复</button></div></div>";h+="<div class=card><h3><span class=ico>📊</span> 统计</h3><p style=font-size:13px;color:var(--text2);line-height:2>链接："+Object.keys(gdb("links",DLINKS)).length+"个<br>产品："+gdb("products",DPRODS).length+"个<br>水晶："+gdb("crystals",DCRYS).length+"种<br>自定义："+gdb("clinks",[]).length+"个</p></div>";document.getElementById("sec-export").innerHTML=h}
+function expData(){var b=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="zc-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();toast("已下载")}
+function impPrompt(){showModal("导入数据","<div class=field><label>粘贴JSON</label><textarea id=impData style=min-height:200px;font-size:12px></textarea></div><p style=color:var(--red);font-size:12px;margin-bottom:12px>⚠️ 将覆盖当前数据</p><button class=\"btn btn-p\" onclick=doImp()>确认导入</button>")}
+function doImp(){try{var d=JSON.parse(document.getElementById("impData").value);localStorage.setItem(DB_KEY,JSON.stringify(d));DB=d;closeModal();toast("已导入");switchTab("links")}catch(e){toast("格式错误")}}
+function resetAll(){if(!confirm("恢复默认？不可撤销！"))return;localStorage.removeItem(DB_KEY);DB={};toast("已恢复");switchTab("links")}
+switchTab("links");
+</script>
+</body>
+</html>
